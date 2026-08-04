@@ -2,7 +2,10 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+    <meta name="theme-color" content="#076949">
+    <meta name="format-detection" content="telephone=yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <title>ООО Nova Vivo — Поставка чистых и технических газов</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +32,12 @@
     </script>
     <style>
         html { scroll-behavior: smooth; }
+        html, body { overflow-x: hidden; max-width: 100vw; }
+        body {
+            padding-bottom: env(safe-area-inset-bottom);
+            -webkit-tap-highlight-color: transparent;
+        }
+
         .dropdown:hover .dropdown-menu { display: block; }
 
         .marquee-container { overflow: hidden; white-space: nowrap; width: 100%; }
@@ -43,7 +52,11 @@
             100% { transform: translateX(-50%); }
         }
 
-        .cart-panel { transform: translateX(100%); transition: transform 0.3s ease; }
+        .cart-panel {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
         .cart-panel.open { transform: translateX(0); }
         .cart-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
         .cart-overlay.open { opacity: 1; pointer-events: auto; }
@@ -55,7 +68,9 @@
         }
 
         .product-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-        .product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(7, 105, 73, 0.12); }
+        @media (hover: hover) {
+            .product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(7, 105, 73, 0.12); }
+        }
 
         .reveal {
             opacity: 0;
@@ -146,46 +161,88 @@
         .cylinder-art .cyl-caption {
             display: none;
         }
+
+        .filters-scroll {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding-bottom: 0.25rem;
+            justify-content: flex-start;
+        }
+        .filters-scroll::-webkit-scrollbar { display: none; }
+        .filters-scroll .filter-btn { flex-shrink: 0; }
+
+        .tg-fab {
+            position: fixed;
+            right: 16px;
+            bottom: calc(16px + env(safe-area-inset-bottom));
+            z-index: 55;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #229ED9;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(34, 158, 217, 0.45);
+        }
+
+        @media (min-width: 768px) {
+            .tg-fab { display: none; }
+        }
+
+        @media (max-width: 640px) {
+            .cylinder-art { width: 44px; height: 78px; }
+            .cylinder-art .cyl-body { width: 30px; height: 50px; }
+            .cylinder-art .cyl-label { font-size: 6px; }
+            nav.sticky { top: 0; }
+        }
     </style>
 </head>
 <body class="bg-novaLight font-sans text-novaInk antialiased">
 
     <!-- Верхняя полоса: контакты, поиск, язык -->
-    <div class="bg-novaGreen text-white text-sm">
-        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-3">
-            <div class="flex flex-wrap items-center gap-3 md:gap-5 shrink-0">
-                <a href="tel:+998908300343" class="hover:text-green-100 transition whitespace-nowrap">+998 90 830 03 43</a>
-                <a href="https://t.me/dim_gaz" target="_blank" rel="noopener" class="hover:text-green-100 transition whitespace-nowrap">Telegram @dim_gaz</a>
+    <div class="bg-novaGreen text-white text-sm pt-[env(safe-area-inset-top)]">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                    <a href="tel:+998908300343" class="hover:text-green-100 transition whitespace-nowrap text-xs sm:text-sm font-semibold">+998 90 830 03 43</a>
+                    <a href="https://t.me/dim_gaz" target="_blank" rel="noopener" class="hidden sm:inline hover:text-green-100 transition whitespace-nowrap">Telegram @dim_gaz</a>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex items-center bg-white/15 rounded-lg p-0.5 text-xs font-bold">
+                        <button type="button" id="langRu" onclick="setLang('ru')" class="px-2.5 py-1.5 rounded-md bg-white text-novaGreen min-h-[32px]">RU</button>
+                        <button type="button" id="langUz" onclick="setLang('uz')" class="px-2.5 py-1.5 rounded-md text-white/90 hover:bg-white/10 min-h-[32px]">UZ</button>
+                    </div>
+                    <a href="https://www.google.com/maps?q=41.295042,69.301961" target="_blank" rel="noopener"
+                       class="hidden md:inline hover:text-green-100 transition text-xs underline-offset-2 hover:underline"
+                       title="Открыть на карте" data-i18n="address_short">
+                        г. Ташкент, Ферганское шоссе, 13А
+                    </a>
+                    <a href="https://www.google.com/maps?q=41.295042,69.301961" target="_blank" rel="noopener"
+                       class="md:hidden w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center" title="Карта" aria-label="Карта">📍</a>
+                </div>
             </div>
-
-            <div class="relative flex-1 min-w-[180px] max-w-md mx-auto order-3 md:order-none w-full md:w-auto">
+            <div class="relative w-full">
                 <input id="siteSearch" type="search" data-i18n-placeholder="search_ph"
                        placeholder="Поиск по каталогу..."
-                       class="w-full rounded-xl pl-10 pr-3 py-2 text-novaInk text-sm outline-none border-0 focus:ring-2 focus:ring-white/40">
+                       enterkeyhint="search"
+                       class="w-full rounded-xl pl-10 pr-3 py-2.5 text-novaInk text-sm outline-none border-0 min-h-[44px]">
                 <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
                 </svg>
-            </div>
-
-            <div class="flex items-center gap-3 ml-auto shrink-0">
-                <div class="flex items-center bg-white/15 rounded-lg p-0.5 text-xs font-bold">
-                    <button type="button" id="langRu" onclick="setLang('ru')" class="px-2.5 py-1 rounded-md bg-white text-novaGreen">RU</button>
-                    <button type="button" id="langUz" onclick="setLang('uz')" class="px-2.5 py-1 rounded-md text-white/90 hover:bg-white/10">UZ</button>
-                </div>
-                <a href="https://www.google.com/maps?q=41.295042,69.301961" target="_blank" rel="noopener"
-                   class="hover:text-green-100 transition text-xs md:text-sm underline-offset-2 hover:underline max-w-[200px] md:max-w-none truncate"
-                   title="Открыть на карте" data-i18n="address_short">
-                    г. Ташкент, Ферганское шоссе, 13А
-                </a>
             </div>
         </div>
     </div>
 
     <!-- Навигация -->
     <nav class="bg-white/95 backdrop-blur shadow-sm sticky top-0 z-50 border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-[72px]">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 flex justify-between items-center h-14 sm:h-[72px]">
             <a href="#" class="flex items-center shrink-0">
-                <img src="logo.png" alt="Nova Vivo" class="h-14 object-contain">
+                <img src="logo.png" alt="Nova Vivo" class="h-10 sm:h-14 object-contain">
             </a>
 
             <div class="hidden lg:flex items-center space-x-1 font-semibold text-gray-600 text-sm">
@@ -205,52 +262,54 @@
                 <a href="#contacts" class="px-3 py-2 rounded-lg hover:text-novaGreen hover:bg-novaLight transition" data-i18n="nav_contacts">Контакты</a>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1 sm:gap-2">
                 <a href="https://t.me/dim_gaz" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-2 bg-novaGreen text-white text-sm font-bold px-4 py-2.5 rounded-xl hover:bg-novaGreenDark transition" data-i18n="btn_write">
                     Написать
                 </a>
-                <button id="cartToggle" class="relative p-2.5 rounded-xl hover:bg-novaLight transition group" aria-label="Корзина">
+                <button id="cartToggle" class="relative p-2.5 rounded-xl hover:bg-novaLight transition group min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Корзина">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-novaGreen group-hover:text-novaBrown transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
                     </svg>
                     <span id="cartBadge" class="absolute -top-0.5 -right-0.5 bg-novaBrown text-white text-xs font-bold rounded-full h-5 min-w-[1.25rem] px-1 flex items-center justify-center hidden">0</span>
                 </button>
-                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl hover:bg-novaLight" aria-label="Меню">
+                <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl hover:bg-novaLight min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Меню">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
                 </button>
             </div>
         </div>
-        <div id="mobileMenu" class="hidden lg:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
-            <a href="#about" class="block py-2 font-medium hover:text-novaGreen" data-i18n="nav_about">О компании</a>
-            <a href="#catalog" class="block py-2 font-medium hover:text-novaGreen" data-i18n="nav_catalog">Каталог</a>
-            <a href="#services" class="block py-2 font-medium hover:text-novaGreen" data-i18n="nav_services">Услуги</a>
-            <a href="#docs" class="block py-2 font-medium hover:text-novaGreen" data-i18n="nav_docs">Документация</a>
-            <a href="#contacts" class="block py-2 font-medium hover:text-novaGreen" data-i18n="nav_contacts">Контакты</a>
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1 max-h-[70vh] overflow-y-auto">
+            <a href="#about" class="block py-3 font-medium hover:text-novaGreen border-b border-gray-50" data-i18n="nav_about">О компании</a>
+            <a href="#catalog" class="block py-3 font-medium hover:text-novaGreen border-b border-gray-50" data-i18n="nav_catalog">Каталог</a>
+            <a href="#services" class="block py-3 font-medium hover:text-novaGreen border-b border-gray-50" data-i18n="nav_services">Услуги</a>
+            <a href="#docs" class="block py-3 font-medium hover:text-novaGreen border-b border-gray-50" data-i18n="nav_docs">Документация</a>
+            <a href="#clients" class="block py-3 font-medium hover:text-novaGreen border-b border-gray-50" data-i18n="nav_clients">Клиенты</a>
+            <a href="#contacts" class="block py-3 font-medium hover:text-novaGreen" data-i18n="nav_contacts">Контакты</a>
+            <a href="https://t.me/dim_gaz" target="_blank" rel="noopener" class="mt-2 flex items-center justify-center gap-2 bg-novaGreen text-white font-bold py-3 rounded-xl" data-i18n="btn_write">Написать</a>
         </div>
     </nav>
 
     <!-- Корзина -->
     <div id="cartOverlay" class="cart-overlay fixed inset-0 bg-black/40 z-[60]"></div>
     <aside id="cartPanel" class="cart-panel fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-[70] flex flex-col">
-        <div class="flex items-center justify-between px-6 py-5 border-b border-gray-200">
+        <div class="flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-gray-200 pt-[max(1rem,env(safe-area-inset-top))]">
             <h2 class="font-display text-lg font-bold">Корзина</h2>
-            <button id="cartClose" class="p-2 hover:bg-gray-100 rounded-lg" aria-label="Закрыть">
+            <button id="cartClose" class="p-2 hover:bg-gray-100 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Закрыть">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
         </div>
-        <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-4 space-y-3">
+        <div id="cartItems" class="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3">
             <p id="cartEmpty" class="text-gray-400 text-center py-12">Корзина пуста.<br>Выберите продукцию из каталога.</p>
         </div>
-        <div class="border-t border-gray-200 px-6 py-5 space-y-3">
+        <div class="border-t border-gray-200 px-4 sm:px-6 py-4 sm:py-5 space-y-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <div class="flex justify-between text-sm">
                 <span class="text-gray-500">Позиций / сумма</span>
                 <span id="cartSummary" class="font-bold text-novaGreen">0 · 0 сум</span>
             </div>
-            <button id="cartSubmit" class="w-full bg-[#229ED9] text-white font-bold py-3.5 rounded-xl hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2" disabled>
+            <button id="cartSubmit" class="w-full bg-[#229ED9] text-white font-bold py-3.5 rounded-xl hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 min-h-[48px]" disabled>
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                 Оформить в Telegram
             </button>
@@ -258,25 +317,30 @@
         </div>
     </aside>
 
+    <!-- Плавающая кнопка Telegram (мобильный) -->
+    <a href="https://t.me/dim_gaz" target="_blank" rel="noopener" class="tg-fab" aria-label="Telegram">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    </a>
+
     <!-- Hero -->
     <section class="relative">
-        <div class="relative w-full min-h-[560px] md:min-h-[640px] overflow-hidden">
-            <img src="hero.jpg" alt="Газовые баллоны Nova Vivo" class="absolute inset-0 w-full h-full object-cover object-right">
-            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/10 md:via-white/75 md:to-transparent"></div>
-            <div class="relative max-w-7xl mx-auto px-6 md:px-8 py-20 md:py-28">
+        <div class="relative w-full min-h-[420px] sm:min-h-[520px] md:min-h-[640px] overflow-hidden">
+            <img src="hero.jpg" alt="Газовые баллоны Nova Vivo" class="absolute inset-0 w-full h-full object-cover object-[70%_center] md:object-right">
+            <div class="absolute inset-0 bg-gradient-to-b from-white via-white/92 to-white/70 sm:bg-gradient-to-r sm:from-white sm:via-white/90 sm:to-white/10 md:via-white/75 md:to-transparent"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 sm:py-20 md:py-28">
                 <div class="max-w-xl hero-text">
-                    <p class="text-novaGreen font-bold uppercase tracking-[0.2em] text-xs mb-4">ООО Nova Vivo</p>
-                    <h1 class="font-display text-3xl md:text-5xl font-bold text-novaInk leading-tight mb-5" data-i18n-html="hero_title">
+                    <p class="text-novaGreen font-bold uppercase tracking-[0.2em] text-xs mb-3 sm:mb-4">ООО Nova Vivo</p>
+                    <h1 class="font-display text-[1.7rem] leading-tight sm:text-4xl md:text-5xl font-bold text-novaInk mb-4 sm:mb-5" data-i18n-html="hero_title">
                         Чистые газы<br>для лабораторий<br>и производства
                     </h1>
-                    <p class="text-gray-600 text-base md:text-lg mb-8 leading-relaxed max-w-md" data-i18n="hero_text">
+                    <p class="text-gray-600 text-sm sm:text-base md:text-lg mb-6 sm:mb-8 leading-relaxed max-w-md" data-i18n="hero_text">
                         Азот, кислород, аргон, гелий, водород и другие газы чистоты 5.0–6.0. Склад в Ташкенте, полный пакет документов, доставка по Узбекистану.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-3">
-                        <a href="#catalog" class="bg-novaGreen text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-novaGreen/20 hover:bg-novaGreenDark transition text-center" data-i18n="btn_catalog">
+                        <a href="#catalog" class="bg-novaGreen text-white font-bold px-6 sm:px-8 py-3.5 rounded-xl shadow-lg shadow-novaGreen/20 hover:bg-novaGreenDark transition text-center min-h-[48px] flex items-center justify-center" data-i18n="btn_catalog">
                             Смотреть каталог
                         </a>
-                        <a href="#contacts" class="bg-white border-2 border-novaGreen text-novaGreen font-bold px-8 py-3.5 rounded-xl hover:bg-novaLight transition text-center" data-i18n="btn_contact">
+                        <a href="#contacts" class="bg-white border-2 border-novaGreen text-novaGreen font-bold px-6 sm:px-8 py-3.5 rounded-xl hover:bg-novaLight transition text-center min-h-[48px] flex items-center justify-center" data-i18n="btn_contact">
                             Связаться с нами
                         </a>
                     </div>
@@ -286,9 +350,9 @@
     </section>
 
     <!-- Статистика -->
-    <section class="relative z-20 -mt-10 px-4 mb-16">
-        <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl shadow-novaGreen/5 border border-gray-100 py-8 px-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+    <section class="relative z-20 -mt-6 sm:-mt-10 px-3 sm:px-4 mb-10 sm:mb-16">
+        <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl shadow-novaGreen/5 border border-gray-100 py-6 sm:py-8 px-4 sm:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-center">
                 <div>
                     <div class="font-display text-4xl font-bold text-novaBrown mb-1" id="count1">0</div>
                     <div class="text-gray-500 text-sm uppercase tracking-wide" data-i18n="stat1">Баллонов отгружено</div>
@@ -348,12 +412,12 @@
                     <p class="text-gray-500 max-w-2xl mx-auto" data-i18n="catalog_sub">Характеристики, применение и цены с НДС. Цвета баллонов — по отраслевой маркировке. Добавьте позиции в корзину и оформите заявку в Telegram.</p>
             </div>
 
-            <div class="flex flex-wrap justify-center gap-2 mb-10">
-                <button class="filter-btn active px-4 py-2 rounded-full border border-gray-200 text-sm font-semibold transition" data-filter="all" data-i18n="filter_all">Все</button>
-                <button class="filter-btn px-4 py-2 rounded-full border border-gray-200 text-sm font-semibold transition hover:border-novaGreen" data-filter="gases" data-i18n="filter_gases">Чистые газы</button>
-                <button class="filter-btn px-4 py-2 rounded-full border border-gray-200 text-sm font-semibold transition hover:border-novaGreen" data-filter="tech" data-i18n="filter_tech">Технические</button>
-                <button class="filter-btn px-4 py-2 rounded-full border border-gray-200 text-sm font-semibold transition hover:border-novaGreen" data-filter="mix" data-i18n="filter_mix">Смеси</button>
-                <button class="filter-btn px-4 py-2 rounded-full border border-gray-200 text-sm font-semibold transition hover:border-novaGreen" data-filter="cylinders" data-i18n="filter_cyl">Баллоны</button>
+            <div class="filters-scroll mb-8 md:mb-10 md:justify-center px-1">
+                <button class="filter-btn active px-4 py-2.5 rounded-full border border-gray-200 text-sm font-semibold transition min-h-[40px]" data-filter="all" data-i18n="filter_all">Все</button>
+                <button class="filter-btn px-4 py-2.5 rounded-full border border-gray-200 text-sm font-semibold transition hover:border-novaGreen min-h-[40px]" data-filter="gases" data-i18n="filter_gases">Чистые газы</button>
+                <button class="filter-btn px-4 py-2.5 rounded-full border border-gray-200 text-sm font-semibold transition hover:border-novaGreen min-h-[40px]" data-filter="tech" data-i18n="filter_tech">Технические</button>
+                <button class="filter-btn px-4 py-2.5 rounded-full border border-gray-200 text-sm font-semibold transition hover:border-novaGreen min-h-[40px]" data-filter="mix" data-i18n="filter_mix">Смеси</button>
+                <button class="filter-btn px-4 py-2.5 rounded-full border border-gray-200 text-sm font-semibold transition hover:border-novaGreen min-h-[40px]" data-filter="cylinders" data-i18n="filter_cyl">Баллоны</button>
             </div>
 
             <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -1032,11 +1096,11 @@
             if (empty) empty.innerHTML = t('cart_empty');
 
             document.getElementById('langRu').className = lang === 'ru'
-                ? 'px-2.5 py-1 rounded-md bg-white text-novaGreen'
-                : 'px-2.5 py-1 rounded-md text-white/90 hover:bg-white/10';
+                ? 'px-2.5 py-1.5 rounded-md bg-white text-novaGreen min-h-[32px]'
+                : 'px-2.5 py-1.5 rounded-md text-white/90 hover:bg-white/10 min-h-[32px]';
             document.getElementById('langUz').className = lang === 'uz'
-                ? 'px-2.5 py-1 rounded-md bg-white text-novaGreen'
-                : 'px-2.5 py-1 rounded-md text-white/90 hover:bg-white/10';
+                ? 'px-2.5 py-1.5 rounded-md bg-white text-novaGreen min-h-[32px]'
+                : 'px-2.5 py-1.5 rounded-md text-white/90 hover:bg-white/10 min-h-[32px]';
         }
 
         function setLang(next) {
@@ -1098,12 +1162,12 @@
                             <div class="text-xs font-bold text-novaInk">${p.pressure}</div>
                         </div>
                     </div>
-                    <div class="mt-auto flex items-end justify-between gap-3">
+                    <div class="mt-auto flex flex-col xs:flex-row sm:flex-row items-stretch sm:items-end justify-between gap-3">
                         <div>
                             <div class="text-xs text-gray-400 mb-0.5">${t('price_vat')}</div>
                             <div class="font-display font-bold text-novaBrown ${p.price == null ? 'text-base' : 'text-lg'} leading-tight">${formatPrice(p.price)}</div>
                         </div>
-                        <button onclick="addToCart('${p.id}')" class="shrink-0 bg-novaGreen text-white text-sm font-bold px-4 py-2.5 rounded-xl hover:bg-novaGreenDark transition">
+                        <button onclick="addToCart('${p.id}')" class="shrink-0 w-full sm:w-auto bg-novaGreen text-white text-sm font-bold px-4 py-3 rounded-xl hover:bg-novaGreenDark transition min-h-[44px]">
                             ${t('add_cart')}
                         </button>
                     </div>
