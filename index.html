@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ООО Nova Vivo — Поставка чистых и технических газов</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        novaGreen: '#076949',
+                        novaGreenDark: '#055239',
+                        novaBrown: '#7d3f33',
+                        novaLight: '#f0f5f3',
+                        novaInk: '#1a2421'
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'system-ui', 'sans-serif'],
+                        display: ['Unbounded', 'Manrope', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .dropdown:hover .dropdown-menu { display: block; }
+
+        .marquee-container { overflow: hidden; white-space: nowrap; width: 100%; }
+        .marquee-content {
+            display: flex;
+            width: max-content;
+            animation: scroll 45s linear infinite;
+        }
+        .marquee-content:hover { animation-play-state: paused; }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .cart-panel { transform: translateX(100%); transition: transform 0.3s ease; }
+        .cart-panel.open { transform: translateX(0); }
+        .cart-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .cart-overlay.open { opacity: 1; pointer-events: auto; }
+
+        .filter-btn.active {
+            background: #076949;
+            color: #fff;
+            border-color: #076949;
+        }
+
+        .product-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(7, 105, 73, 0.12); }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .hero-text {
+            animation: fadeUp 0.9s ease both;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cylinder-art {
+            width: 56px;
+            height: 96px;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .cylinder-art .cyl-cap {
+            width: 18px;
+            height: 10px;
+            margin: 0 auto;
+            border-radius: 3px 3px 0 0;
+            background: #8a9199;
+            box-shadow: inset 0 -1px 0 rgba(0,0,0,.2);
+        }
+        .cylinder-art .cyl-valve {
+            width: 10px;
+            height: 8px;
+            margin: 0 auto;
+            background: #6b7280;
+        }
+        .cylinder-art .cyl-neck {
+            width: 22px;
+            height: 8px;
+            margin: 0 auto;
+            border-radius: 2px;
+            background: linear-gradient(180deg, #c5cad0, #9aa1a9);
+        }
+        .cylinder-art .cyl-body {
+            width: 38px;
+            height: 64px;
+            margin: 0 auto;
+            border-radius: 10px 10px 8px 8px;
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                inset 6px 0 10px rgba(255,255,255,.22),
+                inset -5px 0 8px rgba(0,0,0,.28),
+                0 4px 10px rgba(0,0,0,.15);
+        }
+        .cylinder-art .cyl-body::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 10px;
+            width: 5px;
+            border-radius: 4px;
+            background: rgba(255,255,255,.28);
+            z-index: 1;
+        }
+        .cylinder-art .cyl-stripe {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 38%;
+            height: 7px;
+            z-index: 2;
+        }
+        .cylinder-art .cyl-label {
+            position: absolute;
+            left: 50%;
+            top: 58%;
+            transform: translate(-50%, -50%) rotate(-90deg);
+            white-space: nowrap;
+            font-size: 7px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .cylinder-art .cyl-caption {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-novaLight font-sans text-novaInk antialiased">
+
+    <!-- Верхняя полоса контактов -->
+    <div class="bg-novaGreen text-white text-sm">
+        <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-4 md:gap-6">
+                <a href="tel:+998908300343" class="hover:text-green-100 transition">+998 90 830 03 43</a>
+                <a href="https://t.me/dim_gaz" target="_blank" rel="noopener" class="hover:text-green-100 transition">Telegram @dim_gaz</a>
+            </div>
+            <p class="text-green-100/90 text-xs md:text-sm">г. Ташкент, Ферганское шоссе, 13А</p>
+        </div>
+    </div>
+
+    <!-- Навигация -->
+    <nav class="bg-white/95 backdrop-blur shadow-sm sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-[72px]">
+            <a href="#" class="flex items-center shrink-0">
+                <img src="logo.png" alt="Nova Vivo" class="h-14 object-contain">
+            </a>
+
+            <div class="hidden lg:flex items-center space-x-1 font-semibold text-gray-600 text-sm">
+                <a href="#about" class="px-3 py-2 rounded-lg hover:text-novaGreen hover:bg-novaLight transition">О компании</a>
+                <div class="relative dropdown py-3">
+                    <a href="#catalog" class="px-3 py-2 rounded-lg hover:text-novaGreen hover:bg-novaLight transition cursor-pointer">Каталог</a>
+                    <div class="dropdown-menu hidden absolute top-full left-0 bg-white shadow-xl border-t-2 border-novaGreen rounded-b-xl w-56 py-2 z-50">
+                        <button onclick="filterProducts('gases')" class="block w-full text-left px-4 py-2 hover:bg-novaLight hover:text-novaGreen">Чистые газы</button>
+                        <button onclick="filterProducts('tech')" class="block w-full text-left px-4 py-2 hover:bg-novaLight hover:text-novaGreen">Технические газы</button>
+                        <button onclick="filterProducts('mix')" class="block w-full text-left px-4 py-2 hover:bg-novaLight hover:text-novaGreen">Смеси газов</button>
+                        <button onclick="filterProducts('cylinders')" class="block w-full text-left px-4 py-2 hover:bg-novaLight hover:text-novaGreen">Баллоны и тара</button>
+                    </div>
+                </div>
+                <a href="#services" class="px-3 py-2 rounded-lg hover:text-novaGreen hover:bg-novaLight transition">Услуги</a>
+                <a href="#docs" class="px-3 py-2 rounded-lg hover:text-novaGreen hover:bg-novaLight transition">Документация</a>
+                <a href="#clients" class="px-3 py-2 rounded-lg hover:text-novaGreen hover:bg-novaLight transition">Клиенты</a>
+                <a href="#contacts" class="px-3 py-2 rounded-lg hover:text-novaGreen hover:bg-novaLight transition">Контакты</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <a href="https://t.me/dim_gaz" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-2 bg-novaGreen text-white text-sm font-bold px-4 py-2.5 rounded-xl hover:bg-novaGreenDark transition">
+                    Написать
+                </a>
+                <button id="cartToggle" class="relative p-2.5 rounded-xl hover:bg-novaLight transition group" aria-label="Корзина">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-novaGreen group-hover:text-novaBrown transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span id="cartBadge" class="absolute -top-0.5 -right-0.5 bg-novaBrown text-white text-xs font-bold rounded-full h-5 min-w-[1.25rem] px-1 flex items-center justify-center hidden">0</span>
+                </button>
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl hover:bg-novaLight" aria-label="Меню">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
+            <a href="#about" class="block py-2 font-medium hover:text-novaGreen">О компании</a>
+            <a href="#catalog" class="block py-2 font-medium hover:text-novaGreen">Каталог</a>
+            <a href="#services" class="block py-2 font-medium hover:text-novaGreen">Услуги</a>
+            <a href="#docs" class="block py-2 font-medium hover:text-novaGreen">Документация</a>
+            <a href="#contacts" class="block py-2 font-medium hover:text-novaGreen">Контакты</a>
+        </div>
+    </nav>
+
+    <!-- Корзина -->
+    <div id="cartOverlay" class="cart-overlay fixed inset-0 bg-black/40 z-[60]"></div>
+    <aside id="cartPanel" class="cart-panel fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-[70] flex flex-col">
+        <div class="flex items-center justify-between px-6 py-5 border-b border-gray-200">
+            <h2 class="font-display text-lg font-bold">Корзина</h2>
+            <button id="cartClose" class="p-2 hover:bg-gray-100 rounded-lg" aria-label="Закрыть">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-4 space-y-3">
+            <p id="cartEmpty" class="text-gray-400 text-center py-12">Корзина пуста.<br>Выберите продукцию из каталога.</p>
+        </div>
+        <div class="border-t border-gray-200 px-6 py-5 space-y-3">
+            <div class="flex justify-between text-sm">
+                <span class="text-gray-500">Позиций / сумма</span>
+                <span id="cartSummary" class="font-bold text-novaGreen">0 · 0 сум</span>
+            </div>
+            <button id="cartSubmit" class="w-full bg-[#229ED9] text-white font-bold py-3.5 rounded-xl hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2" disabled>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                Оформить в Telegram
+            </button>
+            <p class="text-xs text-gray-400 text-center">Заявка откроется в чате с @dim_gaz</p>
+        </div>
+    </aside>
+
+    <!-- Hero -->
+    <section class="relative">
+        <div class="relative w-full min-h-[560px] md:min-h-[640px] overflow-hidden">
+            <img src="hero.jpg" alt="Газовые баллоны Nova Vivo" class="absolute inset-0 w-full h-full object-cover object-right">
+            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/10 md:via-white/75 md:to-transparent"></div>
+            <div class="relative max-w-7xl mx-auto px-6 md:px-8 py-20 md:py-28">
+                <div class="max-w-xl hero-text">
+                    <p class="text-novaGreen font-bold uppercase tracking-[0.2em] text-xs mb-4">ООО Nova Vivo</p>
+                    <h1 class="font-display text-3xl md:text-5xl font-bold text-novaInk leading-tight mb-5">
+                        Чистые газы<br>для лабораторий<br>и производства
+                    </h1>
+                    <p class="text-gray-600 text-base md:text-lg mb-8 leading-relaxed max-w-md">
+                        Азот, кислород, аргон, гелий, водород и другие газы чистоты 5.0–6.0. Склад в Ташкенте, полный пакет документов, доставка по Узбекистану.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="#catalog" class="bg-novaGreen text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-novaGreen/20 hover:bg-novaGreenDark transition text-center">
+                            Смотреть каталог
+                        </a>
+                        <a href="#contacts" class="bg-white border-2 border-novaGreen text-novaGreen font-bold px-8 py-3.5 rounded-xl hover:bg-novaLight transition text-center">
+                            Связаться с нами
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Статистика -->
+    <section class="relative z-20 -mt-10 px-4 mb-16">
+        <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl shadow-novaGreen/5 border border-gray-100 py-8 px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <div class="font-display text-4xl font-bold text-novaBrown mb-1" id="count1">0</div>
+                    <div class="text-gray-500 text-sm uppercase tracking-wide">Баллонов отгружено</div>
+                </div>
+                <div>
+                    <div class="font-display text-4xl font-bold text-novaBrown mb-1" id="count2">0</div>
+                    <div class="text-gray-500 text-sm uppercase tracking-wide">Компаний-партнёров</div>
+                </div>
+                <div>
+                    <div class="font-display text-4xl font-bold text-novaBrown mb-1"><span id="count3">0</span>%</div>
+                    <div class="text-gray-500 text-sm uppercase tracking-wide">Чистота продукции</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О компании -->
+    <section id="about" class="py-16 max-w-7xl mx-auto px-4 reveal">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <p class="text-novaGreen font-bold uppercase tracking-widest text-xs mb-3">О компании</p>
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-5">Приоритет качеству и надёжным поставкам</h2>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Nova Vivo — поставщик чистых и технических газов для нефтегазового сектора, медицины, фармацевтики, лабораторий и промышленности Узбекистана. Вся продукция на складе в Ташкенте, с НДС и полным пакетом документов.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100">
+                        <h3 class="font-bold text-novaGreen mb-2">Миссия</h3>
+                        <p class="text-sm text-gray-600">Давать клиентам надёжные газовые решения для точных исследований и стабильного производства.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100">
+                        <h3 class="font-bold text-novaGreen mb-2">Цены с 01.05.2026</h3>
+                        <p class="text-sm text-gray-600">Актуальный прайс уже в каталоге. Все позиции в наличии на складе.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-novaGreen rounded-3xl p-8 md:p-10 text-white relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10"></div>
+                <div class="absolute -left-6 -bottom-6 w-28 h-28 rounded-full bg-novaBrown/40"></div>
+                <h3 class="font-display text-2xl font-bold mb-6 relative">Почему выбирают нас</h3>
+                <ul class="space-y-4 relative text-green-50">
+                    <li class="flex gap-3"><span class="text-white font-bold">01</span> Чистота газов от 99,999% до 99,9999% (марки 5.0–6.0)</li>
+                    <li class="flex gap-3"><span class="text-white font-bold">02</span> Склад и отгрузка в г. Ташкент</li>
+                    <li class="flex gap-3"><span class="text-white font-bold">03</span> Баллоны, аренда тары и техническая поддержка</li>
+                    <li class="flex gap-3"><span class="text-white font-bold">04</span> Быстрая заявка через Telegram и телефон</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="catalog" class="py-16 bg-white reveal">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <p class="text-novaGreen font-bold uppercase tracking-widest text-xs mb-3">Продукция</p>
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-3">Каталог продукции</h2>
+                    <p class="text-gray-500 max-w-2xl mx-auto">Характеристики, применение и цены с НДС. Цвета баллонов — по отраслевой маркировке. Добавьте позиции в корзину и оформите заявку в Telegram.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-10">
+                <button class="filter-btn active px-4 py-2 rounded-full border border-gray-200 text-sm font-semibold transition" data-filter="all">Все</button>
+                <button class="filter-btn px-4 py-2 rounded-full border border-gray-200 text-sm font-semibold transition hover:border-novaGreen" data-filter="gases">Чистые газы</button>
+                <button class="filter-btn px-4 py-2 rounded-full border border-gray-200 text-sm font-semibold transition hover:border-novaGreen" data-filter="tech">Технические</button>
+                <button class="filter-btn px-4 py-2 rounded-full border border-gray-200 text-sm font-semibold transition hover:border-novaGreen" data-filter="mix">Смеси</button>
+                <button class="filter-btn px-4 py-2 rounded-full border border-gray-200 text-sm font-semibold transition hover:border-novaGreen" data-filter="cylinders">Баллоны</button>
+            </div>
+
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <p class="text-center text-xs text-gray-400 mt-8">Все позиции в наличии на складе в г. Ташкент · На все товары имеется полный пакет документов</p>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="py-16 max-w-7xl mx-auto px-4 reveal">
+        <div class="text-center mb-12">
+            <p class="text-novaGreen font-bold uppercase tracking-widest text-xs mb-3">Сервис</p>
+            <h2 class="font-display text-3xl md:text-4xl font-bold mb-3">Наши услуги</h2>
+            <p class="text-gray-500">Полный цикл сопровождения — от подбора газа до обслуживания оборудования</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 hover:border-novaGreen/40 transition">
+                <div class="w-12 h-12 rounded-xl bg-novaLight text-novaGreen flex items-center justify-center mb-4 font-display font-bold">01</div>
+                <h3 class="font-bold text-lg mb-2">Поставка и доставка</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Плановые и срочные поставки. Условия, сроки и регионы — индивидуально под ваш объект.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 hover:border-novaGreen/40 transition">
+                <div class="w-12 h-12 rounded-xl bg-novaLight text-novaGreen flex items-center justify-center mb-4 font-display font-bold">02</div>
+                <h3 class="font-bold text-lg mb-2">Аренда и обмен тары</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Баллоны разных объёмов. Аренда, обмен и возврат тары на прозрачных условиях.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 hover:border-novaGreen/40 transition">
+                <div class="w-12 h-12 rounded-xl bg-novaLight text-novaGreen flex items-center justify-center mb-4 font-display font-bold">03</div>
+                <h3 class="font-bold text-lg mb-2">Техническая поддержка</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Помощь в подборе продукции, консультации и рекомендации по применению.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 hover:border-novaGreen/40 transition">
+                <div class="w-12 h-12 rounded-xl bg-novaLight text-novaGreen flex items-center justify-center mb-4 font-display font-bold">04</div>
+                <h3 class="font-bold text-lg mb-2">Сервис оборудования</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Обслуживание и ремонт редукторов, клапанов и систем подачи газа.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Документация -->
+    <section id="docs" class="py-16 bg-white reveal">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <p class="text-novaGreen font-bold uppercase tracking-widest text-xs mb-3">Документы</p>
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-3">Техническая документация</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <a href="https://t.me/dim_gaz" target="_blank" class="group bg-novaLight hover:bg-novaGreen p-6 rounded-2xl transition text-center">
+                    <div class="font-display text-2xl font-bold text-novaGreen group-hover:text-white mb-2">01</div>
+                    <div class="font-semibold text-sm group-hover:text-white">Сертификаты качества</div>
+                </a>
+                <a href="https://t.me/dim_gaz" target="_blank" class="group bg-novaLight hover:bg-novaGreen p-6 rounded-2xl transition text-center">
+                    <div class="font-display text-2xl font-bold text-novaGreen group-hover:text-white mb-2">02</div>
+                    <div class="font-semibold text-sm group-hover:text-white">Паспорта безопасности</div>
+                </a>
+                <a href="https://t.me/dim_gaz" target="_blank" class="group bg-novaLight hover:bg-novaGreen p-6 rounded-2xl transition text-center">
+                    <div class="font-display text-2xl font-bold text-novaGreen group-hover:text-white mb-2">03</div>
+                    <div class="font-semibold text-sm group-hover:text-white">Руководства</div>
+                </a>
+                <a href="https://t.me/dim_gaz" target="_blank" class="group bg-novaLight hover:bg-novaGreen p-6 rounded-2xl transition text-center">
+                    <div class="font-display text-2xl font-bold text-novaGreen group-hover:text-white mb-2">04</div>
+                    <div class="font-semibold text-sm group-hover:text-white">Инструкции</div>
+                </a>
+                <a href="https://t.me/dim_gaz" target="_blank" class="group bg-novaLight hover:bg-novaGreen p-6 rounded-2xl transition text-center">
+                    <div class="font-display text-2xl font-bold text-novaGreen group-hover:text-white mb-2">05</div>
+                    <div class="font-semibold text-sm group-hover:text-white">Рекомендации</div>
+                </a>
+            </div>
+            <p class="text-center text-sm text-gray-500 mt-6">Запросите нужный документ у менеджера в Telegram</p>
+        </div>
+    </section>
+
+    <!-- Клиенты -->
+    <section id="clients" class="py-16 border-y border-gray-200 overflow-hidden reveal">
+        <div class="max-w-7xl mx-auto px-4 text-center mb-10">
+            <p class="text-novaGreen font-bold uppercase tracking-widest text-xs mb-3">Партнёры</p>
+            <h2 class="font-display text-3xl font-bold mb-3">Клиенты нашей компании</h2>
+            <p class="text-gray-500">Мы гордимся сотрудничеством с ведущими предприятиями Узбекистана</p>
+        </div>
+        <div class="marquee-container">
+            <div class="marquee-content gap-20 items-center px-10">
+                <img src="client1.png" alt="UZBEKNEFTEGAZ" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client2.png" alt="NAVOIYAZOT" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client3.png" alt="ARTEL" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client4.png" alt="MAXAM CHIRCHIQ" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client5.png" alt="ENTER ENGINEERING" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client6.png" alt="UZTRANSGAZ" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client7.png" alt="TMZ" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client8.png" alt="UZBEKISTAN AIRWAYS" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client9.png" alt="SABER" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client1.png" alt="" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client2.png" alt="" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client3.png" alt="" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client4.png" alt="" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client5.png" alt="" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client6.png" alt="" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client7.png" alt="" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client8.png" alt="" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+                <img src="client9.png" alt="" class="h-20 object-contain opacity-55 hover:opacity-100 transition shrink-0">
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts" class="py-16 reveal">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-10">
+                <div>
+                    <p class="text-novaGreen font-bold uppercase tracking-widest text-xs mb-3">Контакты</p>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold mb-6">Свяжитесь с нами</h2>
+                    <div class="space-y-5">
+                        <div class="flex gap-4 items-start">
+                            <div class="w-11 h-11 rounded-xl bg-white border border-gray-100 flex items-center justify-center shrink-0 text-novaGreen font-bold">📍</div>
+                            <div>
+                                <div class="font-bold mb-1">Адрес</div>
+                                <p class="text-gray-600 text-sm">г. Ташкент, Ферганское шоссе, 13А</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-11 h-11 rounded-xl bg-white border border-gray-100 flex items-center justify-center shrink-0 text-novaGreen font-bold">📞</div>
+                            <div>
+                                <div class="font-bold mb-1">Телефон</div>
+                                <a href="tel:+998908300343" class="text-novaGreen font-semibold hover:underline">+998 90 830 03 43</a>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-11 h-11 rounded-xl bg-white border border-gray-100 flex items-center justify-center shrink-0 text-novaGreen font-bold">✈️</div>
+                            <div>
+                                <div class="font-bold mb-1">Telegram</div>
+                                <a href="https://t.me/dim_gaz" target="_blank" rel="noopener" class="text-novaGreen font-semibold hover:underline">@dim_gaz</a>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-11 h-11 rounded-xl bg-white border border-gray-100 flex items-center justify-center shrink-0 text-novaGreen font-bold">💬</div>
+                            <div>
+                                <div class="font-bold mb-1">WhatsApp</div>
+                                <a href="https://wa.me/998908300343" target="_blank" rel="noopener" class="text-novaGreen font-semibold hover:underline">+998 90 830 03 43</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Ташкент+Ферганское+шоссе+13А"
+                       target="_blank" rel="noopener"
+                       class="inline-flex mt-8 text-sm font-bold text-novaBrown hover:underline">
+                        Открыть на карте →
+                    </a>
+                </div>
+
+                <div class="bg-novaGreen rounded-3xl p-8 text-white">
+                    <h3 class="font-display text-2xl font-bold mb-2">Оставьте заявку</h3>
+                    <p class="text-green-100 text-sm mb-6">Мы свяжемся с вами в ближайшее время. Или сразу напишите в Telegram.</p>
+                    <form id="contactForm" class="space-y-3" onsubmit="return submitContact(event)">
+                        <input type="text" id="contactName" required placeholder="Ваше имя / компания" class="w-full px-4 py-3 rounded-xl text-novaInk outline-none">
+                        <input type="tel" id="contactPhone" required placeholder="Телефон" class="w-full px-4 py-3 rounded-xl text-novaInk outline-none">
+                        <textarea id="contactMsg" rows="3" placeholder="Что нужно заказать?" class="w-full px-4 py-3 rounded-xl text-novaInk outline-none resize-none"></textarea>
+                        <button type="submit" class="w-full bg-white text-novaGreen font-bold py-3.5 rounded-xl hover:bg-novaLight transition">
+                            Отправить в Telegram
+                        </button>
+                    </form>
+                    <p class="text-xs text-green-100/80 mt-4">Данные используются только для связи с вами</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-novaInk text-gray-300 py-12 text-sm">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <div class="font-display text-xl font-bold text-white mb-3">NOVA <span class="text-novaBrown">VIVO</span></div>
+                <p class="leading-relaxed">Поставщик чистых и технических газов, баллонов и оборудования в Узбекистане.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Разделы</h4>
+                <ul class="space-y-2">
+                    <li><a href="#about" class="hover:text-white">О компании</a></li>
+                    <li><a href="#catalog" class="hover:text-white">Каталог</a></li>
+                    <li><a href="#services" class="hover:text-white">Услуги</a></li>
+                    <li><a href="#docs" class="hover:text-white">Документация</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Контакты</h4>
+                <ul class="space-y-2">
+                    <li>г. Ташкент, Ферганское шоссе, 13А</li>
+                    <li><a href="tel:+998908300343" class="hover:text-white">+998 90 830 03 43</a></li>
+                    <li><a href="https://t.me/dim_gaz" target="_blank" class="hover:text-white">Telegram @dim_gaz</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Заявка</h4>
+                <p class="mb-3">Соберите корзину и отправьте менеджеру в один клик.</p>
+                <button onclick="openCart()" class="bg-novaGreen text-white px-4 py-2.5 rounded-xl font-bold hover:bg-novaGreenDark transition">Открыть корзину</button>
+            </div>
+        </div>
+        <div class="text-center mt-10 pt-6 border-t border-gray-700 text-gray-500">
+            © 2026 ООО Nova Vivo. Все права защищены.
+        </div>
+    </footer>
+
+    <script>
+        /* Цвета и маркировка баллонов по ГОСТ / вашим правилам */
+        const CYL = {
+            n2: {
+                color: '#1a1a1a',
+                label: 'АЗОТ',
+                labelColor: '#f5d547',
+                stripe: '#6b3a1f'
+            },
+            ar: {
+                color: '#8b939c',
+                label: 'АРГОН ЧИСТЫЙ',
+                labelColor: '#1f7a3a',
+                stripe: '#1f7a3a'
+            },
+            c2h2: {
+                color: '#f4f5f7',
+                label: 'АЦЕТИЛЕН',
+                labelColor: '#d91f1f',
+                stripe: null
+            },
+            h2: {
+                color: '#0f4d2e',
+                label: 'ВОДОРОД',
+                labelColor: '#e11d1d',
+                stripe: null
+            },
+            air: {
+                color: '#1a1a1a',
+                label: 'СЖАТЫЙ ВОЗДУХ',
+                labelColor: '#ffffff',
+                stripe: '#ffffff'
+            },
+            he: {
+                color: '#6b3a1f',
+                label: 'ГЕЛИЙ',
+                labelColor: '#ffffff',
+                stripe: null
+            },
+            n2o: {
+                color: '#8b939c',
+                label: 'ЗАКИСЬ АЗОТА',
+                labelColor: '#111111',
+                stripe: null
+            },
+            mix: {
+                color: '#c62828',
+                label: 'МЕТАН-АРГОН',
+                labelColor: '#ffffff',
+                stripe: null
+            },
+            o2: {
+                color: '#3b82f6',
+                label: 'КИСЛОРОД',
+                labelColor: '#111111',
+                stripe: null
+            },
+            co2: {
+                color: '#1a1a1a',
+                label: 'УГЛЕКИСЛОТА',
+                labelColor: '#f5d547',
+                stripe: null
+            },
+            sf6: {
+                color: '#7a8491',
+                label: 'SF₆',
+                labelColor: '#ffffff',
+                stripe: null
+            },
+            empty: {
+                color: '#94a3b8',
+                label: 'БАЛЛОН',
+                labelColor: '#1a2421',
+                stripe: null
+            }
+        };
+
+        function cylinderHTML(key) {
+            const c = CYL[key] || CYL.empty;
+            const stripe = c.stripe
+                ? `<div class="cyl-stripe" style="background:${c.stripe};"></div>`
+                : '';
+            return `
+                <div class="cylinder-art" title="${c.label}" aria-hidden="true">
+                    <div class="cyl-cap"></div>
+                    <div class="cyl-valve"></div>
+                    <div class="cyl-neck"></div>
+                    <div class="cyl-body" style="background: linear-gradient(90deg, ${c.color}dd, ${c.color}, ${c.color}aa);">
+                        ${stripe}
+                        <span class="cyl-label" style="color:${c.labelColor};">${c.label}</span>
+                    </div>
+                </div>`;
+        }
+
+        /* ===== Продукция: характеристики + прайс с 01.05.2026 ===== */
+        const PRODUCTS = [
+            {
+                id: 'n2-50', name: 'Азот марки 5.0', symbol: 'N₂', cyl: 'n2', category: 'gases',
+                purity: '99,999%', grade: '5.0', volume: '5,7 м³', tara: '40 л', pressure: '150 атм',
+                price: 3500000,
+                use: 'Инертная среда, продувка, лабораторный газ-носитель, пищевая упаковка.'
+            },
+            {
+                id: 'n2-60', name: 'Азот марки 6.0', symbol: 'N₂', cyl: 'n2', category: 'gases',
+                purity: '99,9999%', grade: '6.0', volume: '5,7 м³', tara: '40 л', pressure: '150 атм',
+                price: 4500000,
+                use: 'Высокоточная аналитика, электроника и процессы, где критична особая чистота.'
+            },
+            {
+                id: 'ar-50', name: 'Аргон марки 5.0', symbol: 'Ar', cyl: 'ar', category: 'gases',
+                purity: '99,999%', grade: '5.0', volume: '6,2 м³', tara: '40 л', pressure: '150 атм',
+                price: 3800000,
+                use: 'Сварка TIG/MIG, защитная атмосфера, спектральный анализ.'
+            },
+            {
+                id: 'ar-60', name: 'Аргон марки 6.0', symbol: 'Ar', cyl: 'ar', category: 'gases',
+                purity: '99,9999%', grade: '6.0', volume: '6,2 м³', tara: '40 л', pressure: '150 атм',
+                price: 5950000,
+                use: 'Лаборатории и промышленность с повышенными требованиями к чистоте аргона.'
+            },
+            {
+                id: 'c2h2-b', name: 'Ацетилен марки Б', symbol: 'C₂H₂', cyl: 'c2h2', category: 'tech',
+                purity: '99,1%', grade: 'Б', volume: '5 кг', tara: '40 л', pressure: '15 атм',
+                price: null,
+                use: 'Газовая сварка, резка металла и нагрев в ремонтных работах.'
+            },
+            {
+                id: 'c2h2-a', name: 'Ацетилен марки А', symbol: 'C₂H₂', cyl: 'c2h2', category: 'tech',
+                purity: '99,5%', grade: 'А', volume: '5 кг', tara: '40 л', pressure: '15 атм',
+                price: 18500000,
+                use: 'Сварка и резка с более высокой чистотой пламени для ответственных работ.'
+            },
+            {
+                id: 'h2-50', name: 'Водород марки 5.0', symbol: 'H₂', cyl: 'h2', category: 'gases',
+                purity: '99,999%', grade: '5.0', volume: '6 м³', tara: '40 л', pressure: '150 атм',
+                price: 6400000,
+                use: 'Газ-носитель в хроматографии, водородные генераторы и аналитика.'
+            },
+            {
+                id: 'h2-60', name: 'Водород марки 6.0', symbol: 'H₂', cyl: 'h2', category: 'gases',
+                purity: '99,9999%', grade: '6.0', volume: '6 м³', tara: '40 л', pressure: '150 атм',
+                price: 7400000,
+                use: 'Особо чистые лабораторные и исследовательские применения.'
+            },
+            {
+                id: 'air', name: 'Воздух нулевой', symbol: 'Air', cyl: 'air', category: 'tech',
+                purity: '20,9% O₂', grade: 'Нулевой', volume: '6,3 м³', tara: '40 л', pressure: '150 атм',
+                price: 7800000,
+                use: 'Калибровка газоанализаторов, нулевой газ и лабораторные испытания.'
+            },
+            {
+                id: 'he-b', name: 'Гелий марки Б (для шариков)', symbol: 'He', cyl: 'he', category: 'gases',
+                purity: 'технический', grade: 'Б', volume: '5,7 м³', tara: '40 л', pressure: '150 атм',
+                price: null,
+                use: 'Наполнение воздушных шаров и праздничных шариков.'
+            },
+            {
+                id: 'he-a', name: 'Гелий марки A', symbol: 'He', cyl: 'he', category: 'gases',
+                purity: '99,995%', grade: 'A', volume: '5,7 м³', tara: '40 л', pressure: '150 атм',
+                price: 5650000,
+                use: 'Газ-носитель, течеискание, охлаждение и лабораторные задачи.'
+            },
+            {
+                id: 'he-50', name: 'Гелий марки 5.0', symbol: 'He', cyl: 'he', category: 'gases',
+                purity: '99,999%', grade: '5.0', volume: '5,7 м³', tara: '40 л', pressure: '150 атм',
+                price: 8400000,
+                use: 'Газовая хроматография и аналитика с высокой чувствительностью.'
+            },
+            {
+                id: 'he-60', name: 'Гелий марки 6.0', symbol: 'He', cyl: 'he', category: 'gases',
+                purity: '99,9999%', grade: '6.0', volume: '5,7 м³', tara: '40 л', pressure: '150 атм',
+                price: 9350000,
+                use: 'Особо чистые исследования, спектрометрия и прецизионные измерения.'
+            },
+            {
+                id: 'n2o', name: 'Закись азота', symbol: 'N₂O', cyl: 'n2o', category: 'gases',
+                purity: '99%+', grade: 'стандарт', volume: '3,13 м³', tara: '10 л', pressure: '50 атм',
+                price: 5200000,
+                use: 'Медицина (анестезия), пищевое производство и технические процессы.'
+            },
+            {
+                id: 'ch4-ar-b', name: 'Метан-аргоновая смесь марки Б', symbol: 'CH₄/Ar', cyl: 'mix', category: 'mix',
+                purity: '90% / 10%', grade: 'Б', volume: '6,1 м³', tara: '40 л', pressure: '150 атм',
+                price: 5250000,
+                use: 'Калибровка приборов и специальные лабораторные смеси.'
+            },
+            {
+                id: 'ch4-ar-a', name: 'Метан-аргоновая смесь марки А', symbol: 'CH₄/Ar', cyl: 'mix', category: 'mix',
+                purity: '90% / 10%', grade: 'А', volume: '6,1 м³', tara: '40 л', pressure: '150 атм',
+                price: null,
+                use: 'Более чистая калибровочная смесь для точных измерений.'
+            },
+            {
+                id: 'o2-50', name: 'Кислород марки 5.0', symbol: 'O₂', cyl: 'o2', category: 'gases',
+                purity: '99,999%', grade: '5.0', volume: '6,3 м³', tara: '40 л', pressure: '150 атм',
+                price: 9000000,
+                use: 'Высокочистые лабораторные и промышленные применения кислорода.'
+            },
+            {
+                id: 'co2-45', name: 'Углекислый газ марки 4.5', symbol: 'CO₂', cyl: 'co2', category: 'gases',
+                purity: '99,995%', grade: '4.5', volume: '24 кг', tara: '40 л', pressure: '60 атм',
+                price: 4700000,
+                use: 'Сварка MAG, пищевая газация, лаборатории и охлаждение.'
+            },
+            {
+                id: 'sf6-50', name: 'Элегаз (SF₆)', symbol: 'SF₆', cyl: 'sf6', category: 'gases',
+                purity: '99,999%', grade: 'SF₆ 5.0', volume: '56 кг', tara: '40 л', pressure: '21 атм',
+                price: 18500000,
+                use: 'Электроизоляция высоковольтного оборудования и спецприменения.'
+            },
+            {
+                id: 'cyl-ru-new', name: 'Баллон 40л новый (2021–2026) Россия', symbol: '40л', cyl: 'empty', category: 'cylinders',
+                purity: '—', grade: 'Новый', volume: '1 шт.', tara: '40 л', pressure: '—',
+                price: 3800000,
+                use: 'Новая тара для хранения и транспортировки технических газов.'
+            },
+            {
+                id: 'cyl-ru-rest', name: 'Баллон 40л реставрированный Россия', symbol: '40л', cyl: 'empty', category: 'cylinders',
+                purity: '—', grade: 'Реставрированный', volume: '1 шт.', tara: '40 л', pressure: '—',
+                price: 2950000,
+                use: 'Восстановленный баллон для экономичной эксплуатации тары.'
+            },
+            {
+                id: 'cyl-cn-new', name: 'Баллон 40л новый (2021–2026) Китай', symbol: '40л', cyl: 'empty', category: 'cylinders',
+                purity: '—', grade: 'Новый', volume: '1 шт.', tara: '40 л', pressure: '—',
+                price: 3150000,
+                use: 'Новый баллон китайского производства для газовых поставок.'
+            }
+        ];
+
+        const formatPrice = (n) => (n == null ? 'По запросу' : n.toLocaleString('ru-RU') + ' сум');
+
+        let currentFilter = 'all';
+
+        function renderProducts(filter = 'all') {
+            currentFilter = filter;
+            const grid = document.getElementById('productGrid');
+            const list = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+            grid.innerHTML = list.map(p => `
+                <article class="product-card bg-novaLight rounded-2xl border border-transparent hover:border-novaGreen/30 p-5 flex flex-col" data-category="${p.category}">
+                    <div class="flex gap-4 mb-4">
+                        <div class="bg-white rounded-2xl px-3 py-2 shadow-sm flex flex-col items-center justify-end min-w-[80px]">
+                            ${cylinderHTML(p.cyl)}
+                            <div class="text-[9px] font-bold text-center mt-1 leading-tight text-gray-500 max-w-[72px]">${(CYL[p.cyl] || CYL.empty).label}</div>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-novaGreen">Марка ${p.grade}</span>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-gray-600">${p.purity}</span>
+                            </div>
+                            <h3 class="font-bold text-base leading-snug">${p.name}</h3>
+                            <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">${p.use}</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center mb-4">
+                        <div class="bg-white rounded-xl px-2 py-2">
+                            <div class="text-[10px] uppercase tracking-wide text-gray-400 mb-0.5">Объём</div>
+                            <div class="text-xs font-bold text-novaInk">${p.volume}</div>
+                        </div>
+                        <div class="bg-white rounded-xl px-2 py-2">
+                            <div class="text-[10px] uppercase tracking-wide text-gray-400 mb-0.5">Тара</div>
+                            <div class="text-xs font-bold text-novaInk">${p.tara}</div>
+                        </div>
+                        <div class="bg-white rounded-xl px-2 py-2">
+                            <div class="text-[10px] uppercase tracking-wide text-gray-400 mb-0.5">Давление</div>
+                            <div class="text-xs font-bold text-novaInk">${p.pressure}</div>
+                        </div>
+                    </div>
+                    <div class="mt-auto flex items-end justify-between gap-3">
+                        <div>
+                            <div class="text-xs text-gray-400 mb-0.5">Цена с НДС</div>
+                            <div class="font-display font-bold text-novaBrown ${p.price == null ? 'text-base' : 'text-lg'} leading-tight">${formatPrice(p.price)}</div>
+                        </div>
+                        <button onclick="addToCart('${p.id}')" class="shrink-0 bg-novaGreen text-white text-sm font-bold px-4 py-2.5 rounded-xl hover:bg-novaGreenDark transition">
+                            + В корзину
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterProducts(filter) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === filter);
+            });
+            renderProducts(filter);
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderProducts(btn.dataset.filter);
+            });
+        });
+
+        /* ===== Корзина ===== */
+        let cart = JSON.parse(localStorage.getItem('novaVivoCart') || '[]');
+
+        function saveCart() {
+            localStorage.setItem('novaVivoCart', JSON.stringify(cart));
+        }
+
+        function addToCart(id) {
+            const product = PRODUCTS.find(p => p.id === id);
+            if (!product) return;
+            const existing = cart.find(item => item.id === id);
+            if (existing) existing.qty++;
+            else cart.push({ id, name: product.name, price: product.price, qty: 1 });
+            saveCart();
+            renderCart();
+            openCart();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            renderCart();
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) removeFromCart(id);
+            else { saveCart(); renderCart(); }
+        }
+
+        function lineSum(item) {
+            return item.price == null ? null : item.price * item.qty;
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItems');
+            const empty = document.getElementById('cartEmpty');
+            const badge = document.getElementById('cartBadge');
+            const summary = document.getElementById('cartSummary');
+            const submitBtn = document.getElementById('cartSubmit');
+
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            const priced = cart.filter(i => i.price != null);
+            const totalSum = priced.reduce((s, i) => s + i.price * i.qty, 0);
+            const hasRequest = cart.some(i => i.price == null);
+
+            if (totalQty > 0) {
+                badge.textContent = totalQty;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            summary.textContent = hasRequest
+                ? `${totalQty} · ${formatPrice(totalSum)}${priced.length ? ' + по запросу' : ''}`
+                : `${totalQty} · ${formatPrice(totalSum)}`;
+            submitBtn.disabled = totalQty === 0;
+
+            container.querySelectorAll('.cart-item').forEach(el => el.remove());
+
+            if (cart.length === 0) {
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            cart.forEach(item => {
+                const sum = lineSum(item);
+                const div = document.createElement('div');
+                div.className = 'cart-item bg-novaLight rounded-xl p-3';
+                div.innerHTML = `
+                    <div class="font-semibold text-sm mb-2">${item.name}</div>
+                    <div class="flex items-center justify-between">
+                        <div class="text-xs text-novaBrown font-bold">${sum == null ? 'По запросу' : formatPrice(sum)}</div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-gray-200 font-bold text-sm">−</button>
+                            <span class="w-6 text-center font-semibold text-sm">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-gray-200 font-bold text-sm">+</button>
+                            <button onclick="removeFromCart('${item.id}')" class="ml-1 p-1 text-gray-400 hover:text-red-500" aria-label="Удалить">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function openCart() {
+            document.getElementById('cartPanel').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cartPanel').classList.remove('open');
+            document.getElementById('cartOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function buildTelegramOrder() {
+            const priced = cart.filter(i => i.price != null);
+            const totalSum = priced.reduce((s, i) => s + i.qty * i.price, 0);
+            const lines = cart.map(i => {
+                const sum = lineSum(i);
+                return `• ${i.name} × ${i.qty}${sum == null ? ' — по запросу' : ' = ' + formatPrice(sum)}`;
+            });
+            return [
+                'Здравствуйте! Заявка с сайта Nova Vivo:',
+                '',
+                ...lines,
+                '',
+                `Итого по позициям с ценой: ${formatPrice(totalSum)} (с НДС)`,
+                '',
+                'Прошу связаться для оформления заказа.'
+            ].join('\n');
+        }
+
+        // Сброс старой корзины с устаревшими id/ценами
+        cart = cart.filter(item => PRODUCTS.some(p => p.id === item.id)).map(item => {
+            const p = PRODUCTS.find(x => x.id === item.id);
+            return { ...item, name: p.name, price: p.price };
+        });
+        saveCart();
+
+        document.getElementById('cartToggle').addEventListener('click', openCart);
+        document.getElementById('cartClose').addEventListener('click', closeCart);
+        document.getElementById('cartOverlay').addEventListener('click', closeCart);
+
+        document.getElementById('cartSubmit').addEventListener('click', () => {
+            if (cart.length === 0) return;
+            const text = encodeURIComponent(buildTelegramOrder());
+            window.open(`https://t.me/dim_gaz?text=${text}`, '_blank');
+        });
+
+        function submitContact(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const phone = document.getElementById('contactPhone').value.trim();
+            const msg = document.getElementById('contactMsg').value.trim();
+            const text = encodeURIComponent(
+                `Здравствуйте! Заявка с сайта Nova Vivo.\n\nИмя: ${name}\nТелефон: ${phone}\nСообщение: ${msg || '—'}`
+            );
+            window.open(`https://t.me/dim_gaz?text=${text}`, '_blank');
+            e.target.reset();
+            return false;
+        }
+
+        /* ===== Мобильное меню ===== */
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('#mobileMenu a').forEach(a => {
+            a.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+        });
+
+        /* ===== Счётчики и анимации ===== */
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start).toLocaleString('ru-RU');
+                if (progress < 1) window.requestAnimationFrame(step);
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+        window.onload = () => {
+            animateValue('count1', 0, 15420, 2000);
+            animateValue('count2', 0, 320, 2000);
+            animateValue('count3', 0, 99, 2000);
+            renderProducts('all');
+            renderCart();
+        };
+    </script>
+</body>
+</html>
